@@ -1,6 +1,7 @@
 package com.example.cloudstorage.service.impl;
 
 import com.example.cloudstorage.entity.UserEntity;
+import com.example.cloudstorage.exception.UserAlreadyExistsException;
 import com.example.cloudstorage.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class UserServiceImpl {
 
     public void registerUser(String username, String rawPassword) {
         if (userRepository.findByUsername(username).isPresent()) {
-            throw new IllegalArgumentException("Username already taken: " + username);
+            throw new UserAlreadyExistsException(username);
         }
         String encodedPassword = passwordEncoder.encode(rawPassword);
         userRepository.save(new UserEntity(username, encodedPassword));
